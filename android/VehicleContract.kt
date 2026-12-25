@@ -24,7 +24,10 @@ data class TrustVerdict(
 
 data class MilestoneProof(
     @SerializedName("current_state") val currentState: String,
+    @SerializedName("previous_hash") val previousHash: String,
     @SerializedName("commitment_hash") val commitmentHash: String,
+    @SerializedName("server_signature") val serverSignature: String,
+    @SerializedName("recorded_at") val recordedAt: String,
     @SerializedName("zk_proof_status") val zkProofStatus: String,
     @SerializedName("private_fields_redacted") val privateFieldsRedacted: List<String>
 )
@@ -41,6 +44,38 @@ data class MilestoneUpdateRequest(
     @SerializedName("inspector_ref") val inspectorRef: String
 )
 
+data class BuyerIntentRequest(
+    @SerializedName("buyer_alias") val buyerAlias: String,
+    @SerializedName("preferred_make") val preferredMake: String,
+    @SerializedName("preferred_model") val preferredModel: String,
+    @SerializedName("max_landed_budget_usd") val maxLandedBudgetUsd: Double,
+    @SerializedName("target_days_to_buy") val targetDaysToBuy: Int,
+    @SerializedName("deposit_ready") val depositReady: Boolean = false,
+    @SerializedName("clearing_agent_assigned") val clearingAgentAssigned: Boolean = false,
+    @SerializedName("repeat_importer") val repeatImporter: Boolean = false
+)
+
+data class VehicleListingSummary(
+    val vin: String,
+    val make: String,
+    val model: String,
+    @SerializedName("estimated_landed_usd") val estimatedLandedUsd: Double,
+    @SerializedName("risk_status") val riskStatus: String
+)
+
+data class BuyerIntentMatchBody(
+    val buyer: BuyerIntentRequest,
+    val listing: VehicleListingSummary
+)
+
+data class BuyerIntentResponse(
+    val vin: String,
+    @SerializedName("buyer_alias") val buyerAlias: String,
+    @SerializedName("intent_score") val intentScore: Int,
+    @SerializedName("readiness_tier") val readinessTier: String,
+    @SerializedName("contact_redacted") val contactRedacted: Boolean
+)
+
 interface VehicleApiService {
     @POST("/v1/vehicles/verify")
     suspend fun verifyVehicle(@Body request: VehicleVerifyRequest): VehicleVerificationResponse
@@ -50,4 +85,9 @@ interface VehicleApiService {
         @Path("caseId") caseId: String,
         @Body request: MilestoneUpdateRequest
     ): VehicleVerificationResponse
+
+    @POST("/v1/predict/buyer-intent")
+    suspend fun predictBuyerIntent(
+        @Body payload: BuyerIntentMatchBody
+    ): BuyerIntentResponse
 }
