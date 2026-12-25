@@ -1,31 +1,23 @@
-Vehicle Import Trust MVP
+# Vehicle Import Trust MVP
 
-Owner & Operator: Alapo Unique Integrated Computers (CAC Business Name No. BN 2747926, Nigeria)
-Leadership: Engr. Idris Adedamola Abdulhameed, CEO & Founder (Ibadan, Oyo State, Nigeria)
-Sector: Information & Communication — Cross-Border Trade Trust, AI Risk Scoring & Privacy-Preserving Verification
-Prototype API and Android data contract extending idris0001/NAFDAC-AI-Fake-Drug-Checker (AI-06) from anti-counterfeit verification to cross-border vehicle import trust checks (e.g., Korea to Nigeria).
+Operated by **Alapo Unique Integrated Computers** (CAC Business Name No. BN 2747926, Nigeria), led by **Engr. I.A. Abdulhameed**, CEO & Founder (Ibadan, Oyo State, Nigeria).
 
-Included
+Live Swagger docs: https://vehicle-import-trust-mvp.onrender.com/docs
 
-• backend/main.py: FastAPI prototype with VIN format checks, seed registry lookup, risk/anomaly scoring (VERIFIED, REVIEW, HIGH_RISK), and sequential milestone transitions (LISTED_VERIFIED -> INSPECTION_LOCKED -> IN_TRANSIT -> PORT_CLEARED -> DELIVERED).
-• android/VehicleContract.kt: Retrofit models and API interface.
+## Live Capabilities
 
-Prototype Note
+- Risk scoring and 17-character VIN validation across `KR -> NG` exports and `NG -> NG` domestic sales (`POST /v1/vehicles/verify`).
+- Ordered 5-stage milestone hash chaining (`LISTED_VERIFIED -> INSPECTION_LOCKED -> IN_TRANSIT -> PORT_CLEARED -> DELIVERED`) using SHA-256 digests and HMAC-SHA256 server attestations (`POST /v1/vehicles/{case_id}/milestones`).
+- Opt-in buyer readiness scoring (`READY_TO_BUY`, `WARMING`, `BROWSING`) via `POST /v1/predict/buyer-intent` with contact redaction below `READY_TO_BUY`.
+- Android Retrofit client contract in `android/VehicleContract.kt`.
 
-Milestone commitment hashes and ZKP fields are simulated for local prototype validation, with sensitive buyer/margin fields redacted from the response payload.
+## Status & Ownership
 
-Q1 2027 Roadmap
+SHA-256 hash chaining, HMAC-SHA256 server attestations, and buyer-intent scoring run live on Render; zero-knowledge proof fields remain simulated (`SIMULATED_VALID`). Developed independently in Nigeria without university or third-party laboratory IP.
 
-• Replace simulated commitment hashes with SHA-256 hash chaining and signed server attestations across all five export stages.
-• Add Korean export inspection fields (deregistration reference, mileage, accident and flood flags) to the scoring payload.
-• Deploy a hosted FastAPI demo with live Swagger docs (/docs) and link a 60-second Android client walkthrough.
 
-Ownership & Independence
+## Contact
 
-Developed independently in Nigeria by Alapo Unique Integrated Computers (registered January 2, 2019; BN 2747926). Contains no university-owned or third-party laboratory intellectual property.
-
-Contact
-
-• Email: uniqueness2014@gmail.com
-• GitHub: https://github.com/idris0001
-• LinkedIn: https://www.linkedin.com/in/idris-abdulhameed/
+- Email: uniqueness2014@gmail.com
+- GitHub: https://github.com/idris0001/
+- LinkedIn: https://www.linkedin.com/in/idris-abdulhameed/
